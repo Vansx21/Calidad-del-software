@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test de mecanografía profesional que mide velocidad, precisión y calidad de escritura siguiendo estándares ISO 25010 de calidad de software">
+    <meta name="keywords" content="mecanografía, test velocidad, calidad software, ISO 25010, escribir rápido">
+    <title>Test de Mecanografía - Calidad de Software</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos para la sección de video */
+        .video-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-section h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 2.2em;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper {
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .video-info {
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .video-info h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .video-info p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .video-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive para video */
+        @media (max-width: 768px) {
+            .video-section {
+                padding: 2rem 1rem;
+            }
+            
+            .video-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header role="banner">
+            <nav role="navigation" aria-label="Navegación principal">
+                <ul style="display: flex; justify-content: center; gap: 20px; list-style: none; padding: 10px 0;">
+                    <li><a href="#typing-test" style="color: white; text-decoration: none;">Test de Mecanografía</a></li>
+                    <li><a href="calidad-software.html" style="color: white; text-decoration: none;">Analizador de Calidad</a></li>
+                </ul>
+            </nav>
+            
+            <h1>Test de Mecanografía</h1>
+            <p class="subtitle">Mide tu velocidad, precisión y calidad al escribir</p>
+            <div class="quality-badge">
+                <span>✓ Alineado con normas ISO 25010 de calidad de software</span>
+            </div>
+        </header>
+
+        <main role="main">
+            <section class="test-info" aria-labelledby="caracteristicas-titulo">
+                <div class="info-card">
+                    <h3 id="caracteristicas-titulo">Características de Calidad Implementadas - ISO 25010</h3>
+                    <ul>
+                        <li>✓ <strong>Funcionalidad:</strong> Completitud, corrección y adecuación</li>
+                        <li>✓ <strong>Rendimiento:</strong> Tiempo de respuesta y utilización de recursos</li>
+                        <li>✓ <strong>Compatibilidad:</strong> Coexistencia e interoperabilidad</li>
+                        <li>✓ <strong>Usabilidad:</strong> Aprendizaje, operabilidad y accesibilidad</li>
+                        <li>✓ <strong>Fiabilidad:</strong> Disponibilidad, tolerancia a fallos</li>
+                        <li>✓ <strong>Seguridad:</strong> Confidencialidad, integridad, no repudio</li>
+                        <li>✓ <strong>Mantenibilidad:</strong> Modularidad, reusabilidad, analizabilidad</li>
+                        <li>✓ <strong>Portabilidad:</strong> Adaptabilidad, facilidad de instalación</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="typing-test" id="typing-test" aria-labelledby="test-titulo">
+                <h2 id="test-titulo" class="sr-only">Test de Mecanografía</h2>
+                
+                <div class="test-controls">
+                    <div class="time-control">
+                        <label for="time-select">Duración del test:</label>
+                        <select id="time-select">
+                            <option value="30">30 segundos</option>
+                            <option value="60" selected>1 minuto</option>
+                            <option value="120">2 minutos</option>
+                        </select>
+                    </div>
+                    <div class="difficulty-control">
+                        <label for="difficulty-select">Dificultad:</label>
+                        <select id="difficulty-select">
+                            <option value="easy" selected>Fácil</option>
+                            <option value="medium">Medio</option>
+                            <option value="hard">Difícil</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="test-stats" role="status" aria-live="polite">
+                    <div class="stat">
+                        <div class="stat-value" id="timer">60</div>
+                        <div class="stat-label">Tiempo</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="wpm">0</div>
+                        <div class="stat-label">PPM</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="accuracy">100%</div>
+                        <div class="stat-label">Precisión</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="errors">0</div>
+                        <div class="stat-label">Errores</div>
+                    </div>
+                </div>
+
+                <div class="text-display" id="text-display" aria-label="Texto para escribir">
+                    <!-- Texto se cargará aquí dinámicamente -->
+                </div>
+
+                <div class="input-area">
+                    <textarea 
+                        id="text-input" 
+                        placeholder="Comienza a escribir aquí cuando inicies el test..." 
+                        disabled
+                        aria-label="Área de escritura del test"
+                    ></textarea>
+                </div>
+
+                <div class="test-buttons">
+                    <button id="start-btn" class="btn-primary">Comenzar Test</button>
+                    <button id="reset-btn" class="btn-secondary" disabled>Reiniciar</button>
+                </div>
+            </section>
+
+            <section class="results" id="results" style="display: none;" aria-labelledby="resultados-titulo">
+                <h2 id="resultados-titulo">Resultados del Test</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-value" id="final-wpm">0</div>
+                        <div class="result-label">Palabras por Minuto</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="final-accuracy">0%</div>
+                        <div class="result-label">Precisión</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="final-errors">0</div>
+                        <div class="result-label">Errores Totales</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="time-taken">0s</div>
+                        <div class="result-label">Tiempo Utilizado</div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Recomendaciones para Mejorar</h3>
+                    <div id="recommendations-list">
+                        <!-- Recomendaciones se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- NUEVA SECCIÓN DE VIDEO TUTORIAL -->
+            <section class="video-section" aria-labelledby="video-titulo">
+                <h2 id="video-titulo">🎥 Video indroduccion - Calidad de Software</h2>
+                
+                <div class="video-container">
+                    <div class="video-wrapper">
+                        <iframe 
+                            width="100%" 
+                            height="450" 
+                            src="https://www.youtube.com/embed/P6ySSVw9a-I" 
+                            title="Tutorial de Calidad de Software ISO 25010" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="video-info">
+                        <h3>Introducción a la Calidad de Software con ISO 25010</h3>
+                        <p>
+                            Aprende los fundamentos de la calidad de software según la norma ISO 25010. 
+                            Este video explica las 8 características esenciales que todo desarrollador 
+                            debe conocer para crear software de alta calidad.
+                        </p>
+                        <div class="video-stats">
+                        
+                            <span>🎯 Nivel: Principiante/Intermedio</span>
+                            <span>📚 Incluye ejemplos prácticos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quality-info" aria-labelledby="calidad-titulo">
+                <h2 id="calidad-titulo">Alineación con Normas ISO 25010 de Calidad de Software</h2>
+                <div class="quality-cards">
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Funcionalidad</h4>
+                        <p>Completitud, corrección y adecuación funcional para mediciones precisas de velocidad y precisión de escritura.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Rendimiento</h4>
+                        <p>Tiempo de respuesta óptimo y uso eficiente de recursos del sistema durante la ejecución del test.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Compatibilidad</h4>
+                        <p>Coexistencia con otros sistemas e interoperabilidad multiplataforma en diferentes navegadores.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Usabilidad</h4>
+                        <p>Interfaz accesible, fácil de aprender y operar para todos los usuarios, con retroalimentación clara.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Fiabilidad</h4>
+                        <p>Disponibilidad continua y tolerancia a fallos en las mediciones, con resultados consistentes.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Seguridad</h4>
+                        <p>Protección de datos del usuario, integridad de resultados y prevención de accesos no autorizados.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Mantenibilidad</h4>
+                        <p>Código modular, reutilizable y fácil de analizar para futuras mejoras y actualizaciones.</p>
+                    </div>
+                    <div class="quality-card">
+                        <h4>ISO 25010 - Portabilidad</h4>
+                        <p>Adaptabilidad a diferentes entornos y facilidad de instalación en diversos dispositivos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="analyzer-promo" style="text-align: center; margin: 60px 0; padding: 0 20px;">
+                <div style="max-width: 800px; margin: 0 auto; padding: 50px; background: linear-gradient(135deg, #f0a1f9 0%, #f5576c 100%); color: white; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <h2 style="font-size: 2.2em; margin-bottom: 20px;">🔍 ¿Necesitas analizar calidad de software?</h2>
+                    <p style="font-size: 1.2em; margin-bottom: 30px; opacity: 0.9;">
+                        Prueba nuestro nuevo analizador de calidad de código y sitios web
+                    </p>
+                    <a href="calidad-software.html" 
+                       style="display: inline-block; 
+                              padding: 18px 45px; 
+                              background: #2c3e50; 
+                              color: white; 
+                              text-decoration: none; 
+                              border-radius: 50px; 
+                              font-size: 1.3em; 
+                              font-weight: bold;
+                              transition: all 0.3s ease;
+                              box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+                        🚀 Abrir Analizador de Calidad
+                    </a>
+                    <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                        Evalúa URLs y código fuente con métricas profesionales
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer role="contentinfo">
+            <p>Desarrollado siguiendo estándares de calidad de software ISO 25010</p>
+            <p>© 2025 - Test de Mecanografía Educativo</p>
+        </footer>
+    
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

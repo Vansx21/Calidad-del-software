@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Calidad de Software</title>
+    <link rel="stylesheet" href="styles-calidad.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Analizador de Calidad de Software</h1>
+            <p class="subtitle">Evalúa la calidad de cualquier sitio web o código fuente</p>
+        </header>
+
+        <main>
+            <!-- Selector de Modo -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="url">Analizar URL</button>
+                <button class="mode-btn" data-mode="code">Analizar Código</button>
+            </div>
+
+            <!-- Pantalla URL -->
+            <div id="url-screen" class="screen active">
+                <div class="input-group">
+                    <input type="url" id="url-input" placeholder="https://ejemplo.com" class="url-input">
+                    <button id="analyze-url-btn" class="btn-primary">Analizar Sitio Web</button>
+                </div>
+                
+                <div class="examples">
+                    <h4>Ejemplos para probar:</h4>
+                    <div class="example-links">
+                        <button class="example-btn" data-url="https://google.com">Google</button>
+                        <button class="example-btn" data-url="https://github.com">GitHub</button>
+                        <button class="example-btn" data-url="https://stackoverflow.com">Stack Overflow</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla Código -->
+            <div id="code-screen" class="screen">
+                <div class="code-input-container">
+                    <select id="language-select" class="language-select">
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="php">PHP</option>
+                    </select>
+                    <textarea id="code-input" placeholder="Pega tu código aquí..." class="code-input"></textarea>
+                    <button id="analyze-code-btn" class="btn-primary">Analizar Código</button>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div id="results-screen" class="screen">
+                <div class="results-header">
+                    <h2>Resultados del Análisis</h2>
+                    <div class="overall-score">
+                        <div class="score-circle">
+                            <span id="total-score">0</span>
+                            <small>PUNTUACIÓN</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Rendimiento -->
+                    <div class="metric-card" data-category="performance">
+                        <div class="metric-header">
+                            <h3>⚡ Rendimiento</h3>
+                            <span class="metric-score" id="performance-score">0/100</span>
+                        </div>
+                        <div class="metric-details">
+                            <div class="detail-item">
+                                <span>Tiempo de carga:</span>
+                                <span id="load-time">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Optimización:</span>
+                                <span id="optimization">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Seguridad -->
+                    <div class="metric-card" data-category="security">
+                        <div class="metric-header">
+                            <h3>🔒 Seguridad</h3>
+                            <span class="metric-score" id="security-score">0/100</span>
+                        </div>
+                        <div class="metric-details">
+                            <div class="detail-item">
+                                <span>HTTPS:</span>
+                                <span id="https-status">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Vulnerabilidades:</span>
+                                <span id="vulnerabilities">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEO -->
+                    <div class="metric-card" data-category="seo">
+                        <div class="metric-header">
+                            <h3>🔍 SEO</h3>
+                            <span class="metric-score" id="seo-score">0/100</span>
+                        </div>
+                        <div class="metric-details">
+                            <div class="detail-item">
+                                <span>Meta tags:</span>
+                                <span id="meta-tags">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Estructura:</span>
+                                <span id="structure">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Código -->
+                    <div class="metric-card" data-category="code">
+                        <div class="metric-header">
+                            <h3>💻 Calidad de Código</h3>
+                            <span class="metric-score" id="code-score">0/100</span>
+                        </div>
+                        <div class="metric-details">
+                            <div class="detail-item">
+                                <span>Complejidad:</span>
+                                <span id="complexity">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Mantenibilidad:</span>
+                                <span id="maintainability">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recomendaciones -->
+                <div class="recommendations">
+                    <h3>💡 Recomendaciones</h3>
+                    <div id="recommendations-list" class="recommendations-list">
+                        <!-- Las recomendaciones se generan automáticamente -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="new-analysis-btn" class="btn-primary">Nuevo Análisis</button>
+                    <button id="export-btn" class="btn-secondary">Exportar Reporte</button>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div id="loading-screen" class="screen">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <h3>Analizando...</h3>
+                    <p id="loading-message">Estamos evaluando la calidad del software</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="calidad-software.js"></script>
+</body>
+</html>
